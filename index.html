@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✈️ Rutas de Invierno & Navidad 🎄</title>
+  <style>
+    :root {
+      --rojo: #c1121f;
+      --rojo-oscuro: #780000;
+      --verde: #1b4332;
+      --verde-claro: #2d6a4f;
+      --dorado: #ffd166;
+      --crema: #f8f9fa;
+      --tarjeta-bg: rgba(15, 29, 48, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #0b1d36 0%, #132c4e 55%, #091526 100%);
+      color: var(--crema);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #nieve {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.25);
+      background: rgba(7, 17, 32, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dorado);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--crema);
+      text-decoration: none;
+      font-size: 0.98rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--dorado);
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(193, 18, 31, 0.88);
+      border: 1px solid var(--dorado);
+      color: var(--dorado);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      margin-bottom: 14px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      line-height: 1.6;
+      color: #dce8f5;
+      font-size: 1.08rem;
+    }
+
+    /* Barra rápida de planificación */
+    .buscador-viaje {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      background: var(--tarjeta-bg);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 18px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      gap: 6px;
+    }
+
+    .campo label {
+      font-size: 0.82rem;
+      color: var(--dorado);
+      font-weight: 600;
+    }
+
+    .campo select,
+    .campo input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #0d1f38;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .btn-principal {
+      align-self: end;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--dorado);
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-principal:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    /* Filtros de categoría */
+    .seccion-titulo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 45px 0 20px;
+    }
+
+    .seccion-titulo h2 {
+      font-size: 1.7rem;
+      color: var(--dorado);
+    }
+
+    .filtros {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filtro-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .filtro-btn.activo,
+    .filtro-btn:hover {
+      background: var(--verde-claro);
+      border-color: var(--dorado);
+      color: var(--dorado);
+    }
+
+    /* Destinos */
+    .destinos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .destino-card {
+      background: var(--tarjeta-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .destino-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--dorado);
+    }
+
+    .destino-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .destino-icono {
+      font-size: 2.2rem;
+    }
+
+    .etiqueta-tipo {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(45, 106, 79, 0.55);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      color: var(--dorado);
+    }
+
+    .destino-card h3 {
+      font-size: 1.3rem;
+      color: #fff;
+    }
+
+    .destino-card p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #cddced;
+    }
+
+    .destino-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.92rem;
+    }
+
+    .precio {
+      color: var(--dorado);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .btn-reservar {
+      background: var(--verde-claro);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-reservar:hover {
+      background: #40916c;
+    }
+
+    /* Caja de itinerario / cotización */
+    .itinerario-box {
+      margin-top: 42px;
+      background: rgba(27, 67, 50, 0.55);
+      border: 1px solid var(--dorado);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .itinerario-box h3 {
+      color: var(--dorado);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .itinerario-box p {
+      line-height: 1.6;
+      color: #eef7f2;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 24px 16px 36px;
+      color: #9cb4cf;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="nieve"></canvas>
+
+  <header>
+    <a class="logo" href="#">❄️ NavidadExpress Travel</a>
+    <nav>
+      <a href="#destinos">Destinos</a>
+      <a href="#planificador">Planifica tu ruta</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="hero" id="planificador">
+      <span class="badge">🎄 Temporada de Fiestas y Nieve ✈️</span>
+      <h1>Escapadas Navideñas que Enamoran</h1>
+      <p>
+        Descubre rutas festivas, mercados iluminados, pueblos alpinos y viajes inolvidables para celebrar la Navidad y recibir el Año Nuevo en otro lugar.
+      </p>
+
+      <form class="buscador-viaje" onsubmit="calcularViaje(event)">
+        <div class="campo">
+          <label for="destinoSelect">Destino navideño</label>
+          <select id="destinoSelect">
+            <option value="Villa Alpina Nevado|450">Villa Alpina Nevado ($450/pers.)</option>
+            <option value="Mercado de Luces del Norte|380">Mercado de Luces del Norte ($380/pers.)</option>
+            <option value="Bosque de los Pinos Dorados|320">Bosque de los Pinos Dorados ($320/pers.)</option>
+            <option value="Ciudad de las Mil Estrellas|410">Ciudad de las Mil Estrellas ($410/pers.)</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="viajeros">Viajeros</label>
+          <input type="number" id="viajeros" min="1" max="15" value="2" />
+        </div>
+
+        <div class="campo">
+          <label for="noches">Noches</label>
+          <input type="number" id="noches" min="1" max="14" value="3" />
+        </div>
+
+        <button type="submit" class="btn-principal">✨ Calcular escapada</button>
+      </form>
+    </section>
+
+    <div class="seccion-titulo" id="destinos">
+      <h2>🎁 Destinos Destacados</h2>
+      <div class="filtros">
+        <button class="filtro-btn activo" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrar('nieve', this)">Nieve y Montaña</button>
+        <button class="filtro-btn" onclick="filtrar('mercados', this)">Mercados</button>
+        <button class="filtro-btn" onclick="filtrar('luces', this)">Luces y Ciudad</button>
+      </div>
+    </div>
+
+    <section class="destinos-grid" id="listaDestinos">
+      <article class="destino-card" data-tipo="nieve">
+        <div>
+          <div class="destino-top">
+            <span class="destino-icono">🏔️</span>
+            <span class="etiqueta-tipo">Nieve y Montaña</span>
+          </div>
+          <h3>Villa Alpina Nevado</h3>
+          <p>Cabañas con chimenea, paseos en trineo, chocolate caliente y vistas cubiertas de nieve fresca en plena víspera navideña.</p>
+        </div>
+        <div class="destino-meta">
+          <span class="precio">Desde $450</span>
+          <button class="btn-reservar" onclick="seleccionarDestino('Villa Alpina Nevado|450')">Elegir ruta</button>
+        </div>
+      </article>
+
+      <article class="destino-card" data-tipo="mercados">
+        <div>
+          <div class="destino-top">
+            <span class="destino-icono">🛍️</span>
+            <span class="etiqueta-tipo">Mercados</span>
+          </div>
+          <h3>Mercado de Luces del Norte</h3>
+          <p>Puestos artesanales de madera, adornos hechos a mano, dulces de canela y música tradicional en plazas llenas de encanto.</p>
+        </div>
+        <div class="destino-meta">
+          <span class="precio">Desde $380</span>
+          <button class="btn-reservar" onclick="seleccionarDestino('Mercado de Luces del Norte|380')">Elegir ruta</button>
+        </div>
+      </article>
+
+      <article class="destino-card" data-tipo="nieve">
+        <div>
+          <div class="destino-top">
+            <span class="destino-icono">🌲</span>
+            <span class="etiqueta-tipo">Nieve y Montaña</span>
+          </div>
+          <h3>Bosque de los Pinos Dorados</h3>
+          <p>Senderos invernales tranquilos, fogatas nocturnas y desconexión total rodeados de pinos iluminados.</p>
+        </div>
+        <div class="destino-meta">
+          <span class="precio">Desde $320</span>
+          <button class="btn-reservar" onclick="seleccionarDestino('Bosque de los Pinos Dorados|320')">Elegir ruta</button>
+        </div>
+      </article>
+
+      <article class="destino-card" data-tipo="luces">
+        <div>
+          <div class="destino-top">
+            <span class="destino-icono">✨</span>
+            <span class="etiqueta-tipo">Luces y Ciudad</span>
+          </div>
+          <h3>Ciudad de las Mil Estrellas</h3>
+          <p>Avenidas decoradas, espectáculos de luces, cenas especiales de Navidad y cuenta regresiva de Año Nuevo.</p>
+        </div>
+        <div class="destino-meta">
+          <span class="precio">Desde $410</span>
+          <button class="btn-reservar" onclick="seleccionarDestino('Ciudad de las Mil Estrellas|410')">Elegir ruta</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="itinerario-box" id="resultadoViaje">
+      <h3>🎅 Resumen de tu escapada navideña</h3>
+      <p id="textoResumen">
+        Selecciona un destino o ajusta los viajeros y noches arriba para ver un estimado de tu viaje festivo.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    ❄️ NavidadExpress Travel • Tu próxima aventura invernal en GitHub Pages
+  </footer>
+
+  <script>
+    function filtrar(categoria, boton) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+      boton.classList.add('activo');
+
+      document.querySelectorAll('.destino-card').forEach(card => {
+        const tipo = card.getAttribute('data-tipo');
+        card.style.display = (categoria === 'todos' || tipo === categoria) ? 'flex' : 'none';
+      });
+    }
+
+    function seleccionarDestino(valor) {
+      document.getElementById('destinoSelect').value = valor;
+      document.getElementById('planificador').scrollIntoView({ behavior: 'smooth' });
+      actualizarResumen();
+    }
+
+    function calcularViaje(e) {
+      e.preventDefault();
+      actualizarResumen();
+    }
+
+    function actualizarResumen() {
+      const [nombre, tarifaBase] = document.getElementById('destinoSelect').value.split('|');
+      const viajeros = parseInt(document.getElementById('viajeros').value, 10) || 1;
+      const noches = parseInt(document.getElementById('noches').value, 10) || 1;
+      const total = Number(tarifaBase) * viajeros * (noches / 3);
+
+      document.getElementById('textoResumen').innerHTML =
+        `Ruta elegida: <strong>${nombre}</strong> para <strong>${viajeros}</strong> viajero(s) durante <strong>${noches}</strong> noche(s). ` +
+        `Estimado referencial: <strong>$${Math.round(total)} USD</strong> (incluye guía festivo y bienvenida navideña).`;
+    }
+
+    // Nieve animada
+    const canvas = document.getElementById('nieve');
+    const ctx = canvas.getContext('2d');
+    let ancho, alto, copos;
+
+    function iniciarNieve() {
+      ancho = canvas.width = window.innerWidth;
+      alto = canvas.height = window.innerHeight;
+      copos = Array.from({ length: 85 }, () => ({
+        x: Math.random() * ancho,
+        y: Math.random() * alto,
+        r: Math.random() * 3.2 + 1,
+        d: Math.random() * 1 + 0.5
+      }));
+    }
+
+    function dibujarNieve() {
+      ctx.clearRect(0, 0, ancho, alto);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.beginPath();
+      for (const c of copos) {
+        ctx.moveTo(c.x, c.y);
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      moverNieve();
+      requestAnimationFrame(dibujarNieve);
+    }
+
+    let angulo = 0;
+    function moverNieve() {
+      angulo += 0.01;
+      for (const c of copos) {
+        c.y += Math.pow(c.d, 2) + 0.6;
+        c.x += Math.sin(angulo) * 0.7;
+        if (c.y > alto) {
+          c.y = -5;
+          c.x = Math.random() * ancho;
+        }
+      }
+    }
+
+    window.addEventListener('resize', iniciarNieve);
+    iniciarNieve();
+    dibujarNieve();
+  </script>
+</body>
+</html>
