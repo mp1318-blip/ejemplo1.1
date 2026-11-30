@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rutas de Invierno y Navidad</title>
+  <title>❄️ NavidadExpress Viajes 🎄</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <canvas id="nieve"></canvas>
+
+  <!-- Guirnalda de luces -->
+  <div class="luces" id="guirnalda"></div>
+
   <header class="encabezado">
-    <a class="marca" href="#">NavidadExpress Viajes</a>
+    <a class="marca" href="#">🎄 NavidadExpress Viajes</a>
     <nav class="menu">
       <a href="#destinos">Destinos</a>
       <a href="#planificador">Planificador</a>
@@ -17,15 +22,15 @@
 
   <main class="contenedor">
     <section class="hero" id="planificador">
-      <span class="etiqueta">Temporada Navideña</span>
+      <span class="etiqueta">✨ Temporada Navideña 2026 ✨</span>
       <h1>Escapadas de Invierno y Navidad</h1>
       <p class="intro">
-        Explora rutas festivas, mercados iluminados y destinos invernales para disfrutar estas fiestas.
+        Explora rutas festivas, mercados iluminados y paisajes nevados para disfrutar unas fiestas inolvidables.
       </p>
 
       <form class="panel-viaje" id="formViaje">
         <div class="campo">
-          <label for="destinoSelect">Destino</label>
+          <label for="destinoSelect">Destino navideño</label>
           <select id="destinoSelect">
             <option value="Villa Alpina Nevado|450">Villa Alpina Nevado ($450)</option>
             <option value="Mercado de Luces del Norte|380">Mercado de Luces del Norte ($380)</option>
@@ -44,13 +49,13 @@
           <input type="number" id="noches" min="1" max="14" value="3" />
         </div>
 
-        <button type="submit" class="btn-primario">Calcular</button>
+        <button type="submit" class="btn-primario">🎅 Calcular ruta</button>
       </form>
     </section>
 
     <section class="seccion-destinos" id="destinos">
       <div class="cabecera-seccion">
-        <h2>Destinos Destacados</h2>
+        <h2>🎁 Destinos Destacados</h2>
         <div class="filtros">
           <button type="button" class="filtro-btn activo" data-filtro="todos">Todos</button>
           <button type="button" class="filtro-btn" data-filtro="nieve">Montaña</button>
@@ -61,11 +66,13 @@
 
       <div class="grid-destinos">
         <article class="tarjeta" data-tipo="nieve">
-          <img src="img/villa-alpina.svg" alt="Villa Alpina Nevado" class="imagen-destino" />
+          <div class="contenedor-imagen">
+            <img src="img/villa-alpina.svg" alt="Villa Alpina Nevado" class="imagen-destino" />
+          </div>
           <div class="cuerpo-tarjeta">
-            <span class="categoria">Montaña</span>
+            <span class="categoria">🏔️ Montaña</span>
             <h3>Villa Alpina Nevado</h3>
-            <p>Cabañas acogedoras, paisajes nevados y paseos tranquilos en época navideña.</p>
+            <p>Cabañas acogedoras, paisajes nevados y paseos en trineo en plena época navideña.</p>
             <div class="pie-tarjeta">
               <span class="precio">Desde $450</span>
               <button type="button" class="btn-elegir" data-ruta="Villa Alpina Nevado|450">Elegir</button>
@@ -74,9 +81,11 @@
         </article>
 
         <article class="tarjeta" data-tipo="mercados">
-          <img src="img/mercado-luces.svg" alt="Mercado de Luces del Norte" class="imagen-destino" />
+          <div class="contenedor-imagen">
+            <img src="img/mercado-luces.svg" alt="Mercado de Luces del Norte" class="imagen-destino" />
+          </div>
           <div class="cuerpo-tarjeta">
-            <span class="categoria">Mercados</span>
+            <span class="categoria">🛍️ Mercados</span>
             <h3>Mercado de Luces del Norte</h3>
             <p>Puestos artesanales, adornos de temporada y dulces típicos en plazas iluminadas.</p>
             <div class="pie-tarjeta">
@@ -87,11 +96,13 @@
         </article>
 
         <article class="tarjeta" data-tipo="nieve">
-          <img src="img/bosque-pinos.svg" alt="Bosque de los Pinos Dorados" class="imagen-destino" />
+          <div class="contenedor-imagen">
+            <img src="img/bosque-pinos.svg" alt="Bosque de los Pinos Dorados" class="imagen-destino" />
+          </div>
           <div class="cuerpo-tarjeta">
-            <span class="categoria">Montaña</span>
+            <span class="categoria">🌲 Montaña</span>
             <h3>Bosque de los Pinos Dorados</h3>
-            <p>Senderos rodeados de pinos y noches tranquilas para descansar en invierno.</p>
+            <p>Senderos rodeados de pinos iluminados y noches tranquilas para descansar en invierno.</p>
             <div class="pie-tarjeta">
               <span class="precio">Desde $320</span>
               <button type="button" class="btn-elegir" data-ruta="Bosque de los Pinos Dorados|320">Elegir</button>
@@ -100,11 +111,13 @@
         </article>
 
         <article class="tarjeta" data-tipo="luces">
-          <img src="img/ciudad-estrellas.svg" alt="Ciudad de las Mil Estrellas" class="imagen-destino" />
+          <div class="contenedor-imagen">
+            <img src="img/ciudad-estrellas.svg" alt="Ciudad de las Mil Estrellas" class="imagen-destino" />
+          </div>
           <div class="cuerpo-tarjeta">
-            <span class="categoria">Luces</span>
+            <span class="categoria">✨ Luces</span>
             <h3>Ciudad de las Mil Estrellas</h3>
-            <p>Calles decoradas, iluminación festiva y celebraciones de fin de año.</p>
+            <p>Calles decoradas, espectáculos de luces y celebraciones especiales de fin de año.</p>
             <div class="pie-tarjeta">
               <span class="precio">Desde $410</span>
               <button type="button" class="btn-elegir" data-ruta="Ciudad de las Mil Estrellas|410">Elegir</button>
@@ -115,15 +128,15 @@
     </section>
 
     <section class="resumen-box" id="resumenBox">
-      <h2>Resumen de tu viaje</h2>
+      <h2>🎄 Resumen de tu escapada navideña</h2>
       <p id="textoResumen">
-        Elige un destino o modifica los datos del planificador para ver el estimado.
+        Elige un destino o modifica los datos del planificador para ver el estimado de tu viaje.
       </p>
     </section>
   </main>
 
   <footer class="pie">
-    NavidadExpress Viajes • Proyecto en GitHub Pages
+    ❄️ NavidadExpress Viajes • Desplegado en GitHub Pages
   </footer>
 
   <script src="script.js"></script>
