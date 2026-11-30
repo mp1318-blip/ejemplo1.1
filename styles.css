@@ -1,0 +1,285 @@
+:root {
+  --fondo: #0e1d31;
+  --fondo-secundario: #162b46;
+  --tarjeta: #1a3252;
+  --texto: #f4f7fb;
+  --texto-suave: #c5d3e3;
+  --rojo: #b91c1c;
+  --verde: #1f5c43;
+  --dorado: #eab308;
+  --borde: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* Animación simple 1: parpadeo suave de la etiqueta */
+@keyframes pulsoSuave {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
+}
+
+.encabezado {
+  background-color: var(--fondo-secundario);
+  border-bottom: 1px solid var(--borde);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.marca {
+  color: var(--dorado);
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 18px;
+}
+
+.menu a {
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menu a:hover {
+  color: var(--dorado);
+}
+
+.contenedor {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.etiqueta {
+  display: inline-block;
+  background-color: var(--rojo);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  animation: pulsoSuave 2.8s ease-in-out infinite;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.intro {
+  color: var(--texto-suave);
+  max-width: 620px;
+  margin: 0 auto 24px;
+}
+
+.panel-viaje {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  color: var(--dorado);
+}
+
+.campo select,
+.campo input {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-size: 0.95rem;
+}
+
+.btn-primario,
+.btn-elegir,
+.filtro-btn {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primario {
+  background-color: var(--rojo);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-weight: bold;
+}
+
+.btn-primario:hover {
+  background-color: #991b1b;
+  transform: translateY(-2px);
+}
+
+.cabecera-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cabecera-seccion h2 {
+  font-size: 1.5rem;
+  color: var(--dorado);
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  background-color: var(--tarjeta);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.filtro-btn.activo,
+.filtro-btn:hover {
+  background-color: var(--verde);
+  border-color: var(--dorado);
+}
+
+.grid-destinos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* Animación simple 2: elevación suave al pasar el cursor */
+.tarjeta {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  border-color: var(--dorado);
+}
+
+.imagen-destino {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.cuerpo-tarjeta {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.categoria {
+  font-size: 0.78rem;
+  color: var(--dorado);
+  text-transform: uppercase;
+}
+
+.cuerpo-tarjeta h3 {
+  font-size: 1.15rem;
+}
+
+.cuerpo-tarjeta p {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  flex: 1;
+}
+
+.pie-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--borde);
+}
+
+.precio {
+  font-weight: bold;
+  color: var(--dorado);
+}
+
+.btn-elegir {
+  background-color: var(--verde);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+}
+
+.btn-elegir:hover {
+  background-color: #15803d;
+}
+
+.resumen-box {
+  margin-top: 36px;
+  background-color: var(--fondo-secundario);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--dorado);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.resumen-box h2 {
+  font-size: 1.25rem;
+  color: var(--dorado);
+  margin-bottom: 8px;
+}
+
+.pie {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
